@@ -1,0 +1,74 @@
+{
+  "what": "Contract for ARC-2 (Starship C7 open-frame dual afterburner propulsion demonstrator) web handoff and fictional test-stand visit landing page.",
+  "notes": [
+    "sections: listed in teardown order along the X axis (front to aft). 80_set, 85_fx, 90_shot are excluded and do not ship.",
+    "cull is 'section' so teardown separates every section with zero missing interior faces.",
+    "hero_camera comes directly from scripts/camera_at_frame.py on starship_c7_shot.blend frame 1."
+  ],
+  "model": {
+    "file": "arc2.glb",
+    "root": "ARC2_WEB",
+    "origin_object": "STARSHIP_C7",
+    "sections": {
+      "fuselage":     {"collection": "10_fuselage",     "triangles": 30000, "atlas_px": 2048},
+      "wings":        {"collection": "20_wings",        "triangles":  9000, "atlas_px": 2048},
+      "engine_frame": {"collection": "50_engine_frame", "triangles": 85000, "atlas_px": 2048},
+      "bypass_tubes": {"collection": "60_bypass_tubes", "triangles": 75000, "atlas_px": 2048},
+      "engine_core":  {"collection": "40_engine_core",  "triangles": 60000, "atlas_px": 2048},
+      "nozzles":      {"collection": "70_nozzles",      "triangles": 48000, "atlas_px": 2048},
+      "vtail":        {"collection": "30_vtail",        "triangles": 16000, "atlas_px": 1024}
+    },
+    "split_bake": {
+      "nozzle_petals": {"section": "nozzles", "objects": ["70_outer_petal", "70_inner_petal"], "atlas_px": 2048}
+    },
+    "emissive": {
+      "combustor_glow": {"materials": ["40_amber_combustor"], "color": [1.0, 0.41, 0.02]},
+      "nozzle_glow":    {"materials": ["70_amber_throat_glow"], "color": [1.0, 0.45, 0.05]}
+    },
+    "drop_objects": [],
+    "drop_materials": [],
+    "priority": {
+      "keep": ["petal", "ring", "tube", "hull", "wing", "canopy", "combustor", "spinner", "fin"],
+      "give": ["bolt", "washer", "nut", "weld", "gusset", "bellows"]
+    },
+    "loose_max": 0.0015,
+    "cull": "section",
+    "ao_distance": 0.35,
+    "normals": true
+  },
+  "page": {
+    "company": "Kestrel Orbital Propulsion (Fictional)",
+    "product": "ARC-2 Open-Frame Afterburner Demonstrator",
+    "goal": "Announce ARC-2 hot-fire campaign and invite propulsion/aerospace engineers to apply for a test-stand visit.",
+    "sections": [
+      {"id": "hero",     "what": "Film hero (10s cold-to-ignition test fire) starting on the pre-ignition still, with primary CTA to play ignition & apply for test-stand visit."},
+      {"id": "live",     "what": "Still dissolves into live 3D from the exact hero camera; interactive drag + 4 view modes (Metal, By Section, Blueprint, By Part)."},
+      {"id": "teardown", "what": "7-section axial teardown along X with live spec cards and section labels from manifest.json."},
+      {"id": "specs",    "what": "Measured engineering specification table (sourced from manifest.json & parts.json) and test-stand visit application form."}
+    ],
+    "section_colors": {
+      "fuselage":     "#58b8e8",
+      "wings":        "#62d49a",
+      "engine_frame": "#f6c945",
+      "bypass_tubes": "#e88b48",
+      "engine_core":  "#f25c54",
+      "nozzles":      "#b983ff",
+      "vtail":        "#7ee0d8"
+    },
+    "hero_camera": {
+      "what": "the scene camera at frame 1 (0.000 s)",
+      "pos": [-18.2, 15.2, 7.2],
+      "look_at": [0.2, 0.0, 0.5],
+      "lens_mm": 50.0,
+      "sensor_mm": 36.0,
+      "aspect": "1920:1080",
+      "relative_to": "STARSHIP_C7",
+      "three": "Blender (x, y, z) -> three (x, z, -y)"
+    },
+    "budgets": {
+      "heavy": "arc2_heavy.glb (--scale 1, 2K baked PBR + normal maps): desktop GPU when one model fills the stage",
+      "light": "arc2_light.glb (--scale 0.35, 1K textures, no normals): laptops / integrated GPU fallback",
+      "phones": "no 3D download: 10s film + crisp desktop-captured stills"
+    }
+  }
+}

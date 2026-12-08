@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARC-2 Open-Frame Afterburner — Kestrel Orbital Propulsion (Fictional)</title>
+  <script type="module" crossorigin src="./assets/index-Dm6aNvUe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C-exsz3h.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span>KESTREL ORBITAL</span>
+        <span class="brand-tag">ARC-2</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#hero">점화 테스트</a>
+        <a href="#inspect">라이브 3D</a>
+        <a href="#teardown-info">7섹션 분해</a>
+        <a href="#specs">제원</a>
+      </nav>
+      <a href="#visit" class="btn-primary">시험장 방문 신청</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. FILM HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-media" id="hero-media">
+        <img id="hero-poster-pre" class="hero-still active" src="./media/poster_pre.jpg" alt="ARC-2 냉각 대기 상태 스틸" />
+        <img id="hero-poster-after" class="hero-still" src="./media/poster_after.jpg" alt="ARC-2 최대 연소 완료 스틸" />
+        <canvas id="hero-dust" class="hero-dust" aria-hidden="true"></canvas>
+        <video id="hero-video" class="hero-video" playsinline muted preload="metadata" poster="./media/poster_pre.jpg">
+          <source src="./media/play_1080.mp4" type="video/mp4" media="(min-width: 820px)" />
+          <source src="./media/play_720.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-overlay" id="hero-overlay">
+        <div class="hero-copy">
+          <p class="eyebrow">TEST STAND 04 · HOT-FIRE CAMPAIGN ANNOUNCEMENT · FICTIONAL DEMONSTRATOR</p>
+          <h1>ARC-2</h1>
+          <p class="hero-sub">
+            개방형 동축 링-스트럿 트러스 프레임, 6본 외장 바이패스 배관, 12매 열변색 가변 꽃잎 노즐을 탑재한 쌍발 우주 추진 실증기.
+            차가운 대기 상태에서 최대 애프터버너 연소까지 10초 정지 시험 결과를 공개합니다.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-play-film" class="btn-primary btn-lg" type="button">
+              <span class="play-tri">▶</span> 점화 테스트 재생 (10s)
+            </button>
+            <a href="#inspect" class="btn-ghost btn-lg">실시간 3D 탐색</a>
+          </div>
+          <div class="hero-metrics" id="hero-metrics">
+            <div><span class="m-val">16.0 m</span><span class="m-lbl">전장 (X축)</span></div>
+            <div><span class="m-val">15.6 m</span><span class="m-lbl">날개폭 (Y축)</span></div>
+            <div><span class="m-val" id="metric-tris">—</span><span class="m-lbl">웹 트라이앵글</span></div>
+            <div><span class="m-val" id="metric-draws">—</span><span class="m-lbl">드로우콜</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="film-controls" id="film-controls" hidden>
+        <button id="btn-stop-film" class="btn-ghost btn-sm" type="button">정지 (Esc)</button>
+        <button id="btn-replay-film" class="btn-primary btn-sm" type="button" hidden>다시 재생</button>
+        <a href="#inspect" class="btn-ghost btn-sm" id="btn-after-scroll" hidden>라이브 3D로 내려가기 ↓</a>
+      </div>
+    </section>
+
+    <!-- 2 & 3. LIVE 3D STAGE + TEARDOWN -->
+    <section id="inspect" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <p class="eyebrow">INTERACTIVE HARDWARE INSPECTION</p>
+          <h2>블렌더 원본에서 그대로 구운 7개 모듈 3D 실증기</h2>
+          <p class="section-desc">
+            드래그로 회전, 휠로 줌, 부품 클릭으로 상세 제원을 확인하세요. 4가지 뷰 모드(Metal · Section · Blueprint · By Part)와
+            7섹션 축방향 분해(Teardown)를 실시간으로 전환할 수 있습니다.
+          </p>
+        </div>
+        <div class="telemetry-pill" id="telemetry-pill">초기화 중…</div>
+      </div>
+
+      <div class="stage-wrap" id="stage-wrap">
+        <!-- Desktop WebGL Canvas -->
+        <div class="canvas-host" id="canvas-host">
+          <img id="dissolve-still" class="dissolve-still" src="./media/poster_pre.jpg" alt="" aria-hidden="true" />
+          <canvas id="webgl-canvas"></canvas>
+          <div id="section-labels" class="section-labels" aria-hidden="true"></div>
+          <div id="loading-bar" class="loading-bar"><div id="loading-fill" class="loading-fill"></div></div>
+          <div id="loading-text" class="loading-text">ARC-2 3D 모델 스트리밍 중…</div>
+
+          <!-- Section Spec Popover Card -->
+          <aside class="part-card" id="part-card" hidden>
+            <div class="part-card-head">
+              <span class="part-dot" id="part-card-dot"></span>
+              <strong id="part-card-title">—</strong>
+              <button id="part-card-close" type="button" aria-label="닫기">×</button>
+            </div>
+            <p class="part-card-desc" id="part-card-desc"></p>
+            <dl class="part-card-stats" id="part-card-stats"></dl>
+          </aside>
+        </div>
+
+        <!-- Phone / No-WebGL Fallback -->
+        <div class="fallback-gallery" id="fallback-gallery" hidden>
+          <p class="fallback-note" id="fallback-note">
+            모바일/경량 환경에서는 3D 대용량 다운로드 없이 10초 점화 영상과 고해상도 스틸로 제공합니다.
+          </p>
+          <div class="fallback-grid">
+            <figure><img src="./media/poster_pre.jpg" alt="ARC-2 냉각 대기" /><figcaption>0.0s · 냉각 대기 (Cold)</figcaption></figure>
+            <figure><img src="./media/still_ignition.jpg" alt="ARC-2 점화 개시" /><figcaption>5.0s · 점화 개시 (Ignition)</figcaption></figure>
+            <figure><img src="./media/poster_after.jpg" alt="ARC-2 최대 연소" /><figcaption>10.0s · 최대 연소 (Full Burn)</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- Desktop 3D Control Dock -->
+        <div class="control-dock" id="control-dock">
+          <div class="dock-group" role="group" aria-label="View modes">
+            <span class="dock-label">VIEW</span>
+            <button class="dock-btn active" data-view="metal" type="button">Metal</button>
+            <button class="dock-btn" data-view="section" type="button">By Section</button>
+            <button class="dock-btn" data-view="blueprint" type="button">Blueprint</button>
+            <button class="dock-btn" data-view="part" id="btn-view-part" type="button">By Part</button>
+          </div>
+
+          <div class="dock-group" role="group" aria-label="Teardown">
+            <span class="dock-label">TEARDOWN</span>
+            <button class="dock-btn" id="btn-teardown" type="button">7섹션 분해</button>
+            <input id="explode-slider" type="range" min="0" max="100" value="0" aria-label="분해 비율" />
+            <span class="slider-val" id="explode-val">0%</span>
+          </div>
+
+          <div class="dock-group" role="group" aria-label="Core and camera">
+            <button class="dock-btn accent-toggle" id="btn-ignite-core" type="button">연소실 점화</button>
+            <button class="dock-btn" id="btn-reset-cam" type="button">카메라 초기화</button>
+            <button class="dock-btn" id="btn-pause" type="button">일시정지</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teardown Section Selector Pills -->
+      <div id="teardown-info" class="section-chips-wrap">
+        <p class="chips-title">7개 모듈 바로 보기 (manifest.json 분해 순서)</p>
+        <div class="section-chips" id="section-chips"></div>
+      </div>
+    </section>
+
+    <!-- 4. ENGINEERING SPECS & HONEST DISCLOSURE -->
+    <section id="specs" class="specs-section">
+      <div class="container">
+        <p class="eyebrow">MEASURED BUILD TELEMETRY</p>
+        <h2>섹션별 실측 제원 (manifest.json 연동)</h2>
+        <p class="section-desc">
+          아래 수치는 모두 <code>web_out/manifest.json</code>에서 실시간으로 읽어온 실제 웹 GLB 계측값입니다.
+        </p>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>순서</th>
+                <th>섹션 노드</th>
+                <th>원본 트라이앵글</th>
+                <th>웹 트라이앵글</th>
+                <th>부품 수 (`_PARTCOLOR`)</th>
+                <th>드로우콜</th>
+                <th>컬링 제거 면</th>
+              </tr>
+            </thead>
+            <tbody id="spec-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="honest-box">
+          <h3>블렌더 Cycles 원본 대비 웹 GLB의 솔직한 차이</h3>
+          <ul>
+            <li><strong>실시간 3D에서 유지된 것:</strong> 7개 명명 섹션 노드, 225개 개별 부품 색상(<code>_PARTCOLOR</code>), 2K WebP 베이크 PBR + 노멀맵 + 버텍스 AO(<code>COLOR_0</code>), 링-스트럿 케이지·바이패스 튜브·열변색 12-꽃잎 노즐 형상.</li>
+            <li><strong>웹에서 빠진 것 (히어로 10초 영상이 담당):</strong> Cycles 레이트레이싱 간접 반사, 다층 배기 화염 플룸(<code>85_fx</code>), 프레임별 노즐 꽃잎 가동 애니메이션, 윙팁/V-테일 소형 항법등 emission 4개.</li>
+            <li><strong>가상 프로젝트 고지:</strong> Kestrel Orbital Propulsion과 ARC-2 추진 실증기는 3D 웹 엔지니어링 데모를 위해 제작된 가상의 회사 및 모델입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TEST-STAND VISIT APPLICATION FORM -->
+    <section id="visit" class="visit-section">
+      <div class="container visit-grid">
+        <div>
+          <p class="eyebrow">TEST STAND 04 · ENGINEER ACCESS</p>
+          <h2>ARC-2 시험장 방문 신청</h2>
+          <p class="section-desc">
+            추진·구조·열유체·항공전자 엔지니어를 대상으로 ARC-2 정지 연소 시험장 참관 및 하드웨어 분해 브리핑을 진행합니다.
+            아래 양식을 작성해 방문 일정을 예약해 주세요.
+          </p>
+          <ul class="visit-highlights">
+            <li><strong>일정:</strong> 매주 목요일 14:00 · Test Stand 04 고압 추진동</li>
+            <li><strong>프로그램:</strong> 10초 정지 연소 시험 참관 + 7섹션 모듈 분해 점검</li>
+            <li><strong>정원:</strong> 회차당 엔지니어 12명 (사전 승인제 · 데모 폼)</li>
+          </ul>
+        </div>
+
+        <form class="visit-form" id="visit-form" novalidate>
+          <div class="field">
+            <label for="f-name">성함 *</label>
+            <input id="f-name" name="name" type="text" required placeholder="예: 김우주" />
+          </div>
+          <div class="field">
+            <label for="f-email">업무용 이메일 *</label>
+            <input id="f-email" name="email" type="email" required placeholder="engineer@aerospace.example" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-role">전문 분야 *</label>
+              <select id="f-role" name="role" required>
+                <option value="propulsion">추진 / 연소기 (Propulsion)</option>
+                <option value="structures">기체 구조 / 트러스 (Structures)</option>
+                <option value="thermal">열유체 / 노즐 냉각 (Thermal)</option>
+                <option value="avionics">제어 / 계측 (Avionics)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-date">희망 방문일 *</label>
+              <input id="f-date" name="date" type="date" required value="2026-12-17" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-note">관심 섹션 / 기술 질의 (선택)</label>
+            <textarea id="f-note" name="note" rows="3" placeholder="예: 동축 링-스트럿 열팽창 허용치, 12-꽃잎 노즐 액추에이터 스트로크"></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-lg full-w">시험장 방문 신청 제출</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Kestrel Orbital Propulsion (Fictional) · ARC-2 Propulsion Demonstrator</span>
+      <span>Built with Blender 5.2.2 LTS (`blender-by-parts` → `blender-to-web`) · Three.js + meshopt + WebP</span>
+    </div>
+  </footer>
+
+</body>
+</html>

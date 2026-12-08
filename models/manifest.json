@@ -1,0 +1,1176 @@
+{
+ "what": "Web GLBs cut from a Blender model by build_web_glb.py and finish.py.",
+ "compression": {
+  "method": "meshopt (EXT_meshopt_compression with KHR_mesh_quantization)",
+  "three": "import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'; gltfLoader.setMeshoptDecoder(MeshoptDecoder)",
+  "textures": "WebP inside the GLB (EXT_texture_webp). Base colour is sRGB. The second texture is roughness in green and metallic in blue."
+ },
+ "space": "glTF, Y up, metres. Blender (x, y, z) becomes glTF (x, z, -y).",
+ "vertex_colours": "COLOR_0 is baked ambient occlusion only (grey, lifted so nothing is black). three's GLTFLoader multiplies it into the base colour; apply it once, not twice.",
+ "partcolor": "Custom attribute _PARTCOLOR (vec3, linear RGB): one colour per part of the source model. In three it is geometry.attributes._partcolor.",
+ "order": "sections_in_order (and each section node's extras.order) is the page order. The exporter writes the root's children alphabetically: never rely on child order.",
+ "nodes": "Move, hide and recolour the SECTION nodes by name. The mesh under each one may carry a small transform of its own after compression: leave it alone.",
+ "root": "ARC2_WEB",
+ "sections_in_order": [
+  "fuselage",
+  "wings",
+  "engine_frame",
+  "bypass_tubes",
+  "engine_core",
+  "nozzles",
+  "vtail"
+ ],
+ "files": {
+  "heavy.glb": {
+   "bytes": 15836312,
+   "triangles": 251423,
+   "draw_calls": 10,
+   "materials": [
+    {
+     "name": "bypass_tubes",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "engine_core",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "combustor_glow",
+     "emissive": [
+      1,
+      0.4099999964237213,
+      0.019999999552965164
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "engine_frame",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "fuselage",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_petals",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzles",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_glow",
+     "emissive": [
+      1,
+      0.44999998807907104,
+      0.05000000074505806
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "vtail",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "wings",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    }
+   ],
+   "textures": [
+    {
+     "name": "bypass_tubes_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 123858
+    },
+    {
+     "name": "bypass_tubes_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 793992
+    },
+    {
+     "name": "bypass_tubes_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 909690
+    },
+    {
+     "name": "engine_core_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 173378
+    },
+    {
+     "name": "engine_core_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 621902
+    },
+    {
+     "name": "engine_core_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 716088
+    },
+    {
+     "name": "engine_frame_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 68374
+    },
+    {
+     "name": "engine_frame_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 564702
+    },
+    {
+     "name": "engine_frame_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 749592
+    },
+    {
+     "name": "fuselage_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 155938
+    },
+    {
+     "name": "fuselage_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 321392
+    },
+    {
+     "name": "fuselage_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 351570
+    },
+    {
+     "name": "nozzle_petals_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 24338
+    },
+    {
+     "name": "nozzle_petals_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 308540
+    },
+    {
+     "name": "nozzle_petals_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 378892
+    },
+    {
+     "name": "nozzles_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 152054
+    },
+    {
+     "name": "nozzles_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 450846
+    },
+    {
+     "name": "nozzles_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 451492
+    },
+    {
+     "name": "vtail_normal",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 10956
+    },
+    {
+     "name": "vtail_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 144712
+    },
+    {
+     "name": "vtail_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 68554
+    },
+    {
+     "name": "wings_normal",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 81196
+    },
+    {
+     "name": "wings_basecolor",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 459116
+    },
+    {
+     "name": "wings_orm",
+     "mime": "image/webp",
+     "size": [
+      2048,
+      2048
+     ],
+     "bytes": 284292
+    }
+   ],
+   "texture_bytes": 8365464,
+   "attributes": [
+    "_PARTCOLOR",
+    "NORMAL",
+    "TANGENT",
+    "POSITION",
+    "TEXCOORD_0",
+    "COLOR_0"
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+   ],
+   "animations": [],
+   "skins": 0,
+   "bbox_min": [
+    -8,
+    -1.3451,
+    -7.7988
+   ],
+   "bbox_max": [
+    8,
+    3.3987,
+    7.7988
+   ],
+   "root_children": [
+    "bypass_tubes",
+    "engine_core",
+    "engine_frame",
+    "fuselage",
+    "nozzles",
+    "vtail",
+    "wings"
+   ],
+   "sections": {
+    "fuselage": {
+     "triangles": 17070,
+     "draw_calls": 1,
+     "materials": [
+      "fuselage"
+     ],
+     "extras": {
+      "order": 0,
+      "parts": 14
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 14,
+     "bbox_min": [
+      -8,
+      -0.8021,
+      -1.5821
+     ],
+     "bbox_max": [
+      8,
+      1.1335,
+      1.5821
+     ],
+     "centre": [
+      0,
+      0.1657,
+      0
+     ],
+     "source_triangles": 32720,
+     "source_objects": 14,
+     "hidden_faces_culled": 15570,
+     "decimated": false
+    },
+    "wings": {
+     "triangles": 4728,
+     "draw_calls": 1,
+     "materials": [
+      "wings"
+     ],
+     "extras": {
+      "order": 1,
+      "parts": 8
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 8,
+     "bbox_min": [
+      -2.3974,
+      -1.3451,
+      -7.7988
+     ],
+     "bbox_max": [
+      3.3799,
+      0.5494,
+      7.7988
+     ],
+     "centre": [
+      0.4913,
+      -0.3978,
+      0
+     ],
+     "source_triangles": 8272,
+     "source_objects": 8,
+     "hidden_faces_culled": 3066,
+     "decimated": false
+    },
+    "engine_frame": {
+     "triangles": 67620,
+     "draw_calls": 1,
+     "materials": [
+      "engine_frame"
+     ],
+     "extras": {
+      "order": 2,
+      "parts": 118
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 115,
+     "bbox_min": [
+      -0.6499,
+      0.5498,
+      -5.137
+     ],
+     "bbox_max": [
+      1.5499,
+      2.8738,
+      5.137
+     ],
+     "centre": [
+      0.45,
+      1.7118,
+      0
+     ],
+     "source_triangles": 107376,
+     "source_objects": 118,
+     "hidden_faces_culled": 39756,
+     "decimated": false
+    },
+    "bypass_tubes": {
+     "triangles": 74999,
+     "draw_calls": 1,
+     "materials": [
+      "bypass_tubes"
+     ],
+     "extras": {
+      "order": 3,
+      "parts": 10
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 10,
+     "bbox_min": [
+      0.1698,
+      0.458,
+      -3.48
+     ],
+     "bbox_max": [
+      2.3902,
+      2.13,
+      3.48
+     ],
+     "centre": [
+      1.28,
+      1.294,
+      0
+     ],
+     "source_triangles": 102768,
+     "source_objects": 10,
+     "hidden_faces_culled": 5890,
+     "decimated": true
+    },
+    "engine_core": {
+     "triangles": 49007,
+     "draw_calls": 2,
+     "materials": [
+      "engine_core",
+      "combustor_glow"
+     ],
+     "extras": {
+      "order": 4,
+      "parts": 12
+     },
+     "partcolor_primitives": 2,
+     "partcolor_distinct": 12,
+     "bbox_min": [
+      -0.35,
+      0.5503,
+      -4.604
+     ],
+     "bbox_max": [
+      3.1,
+      2.3297,
+      4.604
+     ],
+     "centre": [
+      1.375,
+      1.44,
+      0
+     ],
+     "source_triangles": 71240,
+     "source_objects": 12,
+     "hidden_faces_culled": 20181,
+     "decimated": false
+    },
+    "nozzles": {
+     "triangles": 26862,
+     "draw_calls": 3,
+     "materials": [
+      "nozzle_petals",
+      "nozzles",
+      "nozzle_glow"
+     ],
+     "extras": {
+      "order": 5,
+      "parts": 56
+     },
+     "partcolor_primitives": 3,
+     "partcolor_distinct": 56,
+     "bbox_min": [
+      3.0997,
+      1.0839,
+      -4.5893
+     ],
+     "bbox_max": [
+      5.406,
+      2.4161,
+      4.5893
+     ],
+     "centre": [
+      4.2528,
+      1.75,
+      0
+     ],
+     "source_triangles": 52104,
+     "source_objects": 56,
+     "hidden_faces_culled": 19066,
+     "decimated": false
+    },
+    "vtail": {
+     "triangles": 11137,
+     "draw_calls": 1,
+     "materials": [
+      "vtail"
+     ],
+     "extras": {
+      "order": 6,
+      "parts": 10
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 10,
+     "bbox_min": [
+      4.8063,
+      0.7501,
+      -2.176
+     ],
+     "bbox_max": [
+      7.9798,
+      3.3987,
+      2.176
+     ],
+     "centre": [
+      6.3931,
+      2.0744,
+      0
+     ],
+     "source_triangles": 17292,
+     "source_objects": 10,
+     "hidden_faces_culled": 5507,
+     "decimated": false
+    }
+   },
+   "warnings": [
+    "material '20_nav_green' uses emission: not carried over (list it under 'emissive' if the page should light it)",
+    "material '20_nav_red' uses emission: not carried over (list it under 'emissive' if the page should light it)",
+    "material '30_beacon_port' uses emission: not carried over (list it under 'emissive' if the page should light it)",
+    "material '30_beacon_stbd' uses emission: not carried over (list it under 'emissive' if the page should light it)"
+   ],
+   "bytes_uncompressed": 88224812,
+   "source_triangles": 391772,
+   "fresh_import": {
+    "triangles": 251423,
+    "draw_calls": 10,
+    "hierarchy": {
+     "ARC2_WEB": [
+      "bypass_tubes",
+      "engine_core",
+      "engine_frame",
+      "fuselage",
+      "nozzles",
+      "vtail",
+      "wings"
+     ]
+    }
+   }
+  },
+  "light.glb": {
+   "bytes": 6262744,
+   "triangles": 113177,
+   "draw_calls": 10,
+   "materials": [
+    {
+     "name": "bypass_tubes",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "engine_core",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "combustor_glow",
+     "emissive": [
+      1,
+      0.4099999964237213,
+      0.019999999552965164
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "engine_frame",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "fuselage",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_petals",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzles",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "nozzle_glow",
+     "emissive": [
+      1,
+      0.44999998807907104,
+      0.05000000074505806
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "vtail",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "wings",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    }
+   ],
+   "textures": [
+    {
+     "name": "bypass_tubes_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 284790
+    },
+    {
+     "name": "bypass_tubes_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 340104
+    },
+    {
+     "name": "engine_core_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 222746
+    },
+    {
+     "name": "engine_core_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 302230
+    },
+    {
+     "name": "engine_frame_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 172886
+    },
+    {
+     "name": "engine_frame_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 259010
+    },
+    {
+     "name": "fuselage_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 112324
+    },
+    {
+     "name": "fuselage_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 176444
+    },
+    {
+     "name": "nozzle_petals_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 112644
+    },
+    {
+     "name": "nozzle_petals_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 102212
+    },
+    {
+     "name": "nozzles_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 200992
+    },
+    {
+     "name": "nozzles_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 255260
+    },
+    {
+     "name": "vtail_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 145440
+    },
+    {
+     "name": "vtail_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 75136
+    },
+    {
+     "name": "wings_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 175076
+    },
+    {
+     "name": "wings_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 129172
+    }
+   ],
+   "texture_bytes": 3066466,
+   "attributes": [
+    "_PARTCOLOR",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "COLOR_0"
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+   ],
+   "animations": [],
+   "skins": 0,
+   "bbox_min": [
+    -8,
+    -1.3458,
+    -7.7988
+   ],
+   "bbox_max": [
+    8,
+    3.3987,
+    7.7988
+   ],
+   "root_children": [
+    "bypass_tubes",
+    "engine_core",
+    "engine_frame",
+    "fuselage",
+    "nozzles",
+    "vtail",
+    "wings"
+   ],
+   "sections": {
+    "fuselage": {
+     "triangles": 10499,
+     "draw_calls": 1,
+     "materials": [
+      "fuselage"
+     ],
+     "extras": {
+      "order": 0,
+      "parts": 14
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 14,
+     "bbox_min": [
+      -8,
+      -0.8021,
+      -1.5821
+     ],
+     "bbox_max": [
+      8,
+      1.1335,
+      1.5821
+     ],
+     "centre": [
+      0,
+      0.1657,
+      0
+     ],
+     "source_triangles": 32720,
+     "source_objects": 14,
+     "hidden_faces_culled": 13524,
+     "decimated": true
+    },
+    "wings": {
+     "triangles": 3145,
+     "draw_calls": 1,
+     "materials": [
+      "wings"
+     ],
+     "extras": {
+      "order": 1,
+      "parts": 8
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 8,
+     "bbox_min": [
+      -2.3975,
+      -1.3458,
+      -7.7988
+     ],
+     "bbox_max": [
+      3.3798,
+      0.5487,
+      7.7988
+     ],
+     "centre": [
+      0.4912,
+      -0.3986,
+      0
+     ],
+     "source_triangles": 8272,
+     "source_objects": 8,
+     "hidden_faces_culled": 3066,
+     "decimated": true
+    },
+    "engine_frame": {
+     "triangles": 29760,
+     "draw_calls": 1,
+     "materials": [
+      "engine_frame"
+     ],
+     "extras": {
+      "order": 2,
+      "parts": 118
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 115,
+     "bbox_min": [
+      -0.6499,
+      0.5499,
+      -5.1365
+     ],
+     "bbox_max": [
+      1.5499,
+      2.8702,
+      5.1374
+     ],
+     "centre": [
+      0.45,
+      1.71,
+      0.0004
+     ],
+     "source_triangles": 107376,
+     "source_objects": 118,
+     "hidden_faces_culled": 24483,
+     "decimated": true
+    },
+    "bypass_tubes": {
+     "triangles": 26173,
+     "draw_calls": 1,
+     "materials": [
+      "bypass_tubes"
+     ],
+     "extras": {
+      "order": 3,
+      "parts": 10
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 10,
+     "bbox_min": [
+      0.1684,
+      0.4589,
+      -3.48
+     ],
+     "bbox_max": [
+      2.3904,
+      2.1301,
+      3.48
+     ],
+     "centre": [
+      1.2794,
+      1.2945,
+      0
+     ],
+     "source_triangles": 102768,
+     "source_objects": 10,
+     "hidden_faces_culled": 5483,
+     "decimated": true
+    },
+    "engine_core": {
+     "triangles": 20992,
+     "draw_calls": 2,
+     "materials": [
+      "engine_core",
+      "combustor_glow"
+     ],
+     "extras": {
+      "order": 4,
+      "parts": 12
+     },
+     "partcolor_primitives": 2,
+     "partcolor_distinct": 12,
+     "bbox_min": [
+      -0.3502,
+      0.5501,
+      -4.6011
+     ],
+     "bbox_max": [
+      3.1002,
+      2.3353,
+      4.6018
+     ],
+     "centre": [
+      1.375,
+      1.4427,
+      0.0004
+     ],
+     "source_triangles": 71240,
+     "source_objects": 12,
+     "hidden_faces_culled": 14798,
+     "decimated": true
+    },
+    "nozzles": {
+     "triangles": 16979,
+     "draw_calls": 3,
+     "materials": [
+      "nozzle_petals",
+      "nozzles",
+      "nozzle_glow"
+     ],
+     "extras": {
+      "order": 5,
+      "parts": 56
+     },
+     "partcolor_primitives": 3,
+     "partcolor_distinct": 56,
+     "bbox_min": [
+      3.0997,
+      1.0839,
+      -4.5893
+     ],
+     "bbox_max": [
+      5.406,
+      2.4161,
+      4.5893
+     ],
+     "centre": [
+      4.2528,
+      1.75,
+      0
+     ],
+     "source_triangles": 52104,
+     "source_objects": 56,
+     "hidden_faces_culled": 18765,
+     "decimated": true
+    },
+    "vtail": {
+     "triangles": 5629,
+     "draw_calls": 1,
+     "materials": [
+      "vtail"
+     ],
+     "extras": {
+      "order": 6,
+      "parts": 10
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 10,
+     "bbox_min": [
+      4.8063,
+      0.75,
+      -2.176
+     ],
+     "bbox_max": [
+      7.9798,
+      3.3987,
+      2.176
+     ],
+     "centre": [
+      6.393,
+      2.0744,
+      0
+     ],
+     "source_triangles": 17292,
+     "source_objects": 10,
+     "hidden_faces_culled": 4971,
+     "decimated": true
+    }
+   },
+   "warnings": [
+    "material '20_nav_green' uses emission: not carried over (list it under 'emissive' if the page should light it)",
+    "material '20_nav_red' uses emission: not carried over (list it under 'emissive' if the page should light it)",
+    "material '30_beacon_port' uses emission: not carried over (list it under 'emissive' if the page should light it)",
+    "material '30_beacon_stbd' uses emission: not carried over (list it under 'emissive' if the page should light it)"
+   ],
+   "bytes_uncompressed": 19008248,
+   "source_triangles": 391772,
+   "fresh_import": {
+    "triangles": 113177,
+    "draw_calls": 10,
+    "hierarchy": {
+     "ARC2_WEB": [
+      "bypass_tubes",
+      "engine_core",
+      "engine_frame",
+      "fuselage",
+      "nozzles",
+      "vtail",
+      "wings"
+     ]
+    }
+   }
+  }
+ }
+}
